@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -7,7 +7,6 @@
     <style>
         body { margin: 0; padding: 0; background: #000; overflow: hidden; font-family: 'Arial', sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; }
         
-        /* Background Name */
         .bg-names { 
             position: absolute; 
             z-index: 1; 
@@ -19,7 +18,6 @@
             transition: 1s;
         }
 
-        /* Question Box */
         .lock-card { 
             position: relative; 
             z-index: 10; 
@@ -28,34 +26,52 @@
             padding: 40px 20px; 
             border-radius: 25px; 
             text-align: center; 
-            border: 2px solid #ff4d6d; 
+            border: 2px solid #ff0000; 
             color: white; 
             width: 320px; 
-            box-shadow: 0 0 30px rgba(255, 77, 109, 0.4); 
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.4); 
         }
         
         h1 { font-size: 1.8rem; margin-bottom: 10px; color: #fff; }
-        h2 { font-size: 1.4rem; color: #ff4d6d; margin-bottom: 25px; }
+        h2 { font-size: 1.4rem; color: #ff0000; margin-bottom: 25px; }
 
-        .btn-container { display: flex; justify-content: space-around; gap: 10px; }
+        /* Buttons ko line mein rakhne ke liye */
+        .btn-container { 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            gap: 20px; 
+            min-height: 60px;
+        }
         
         .btn { 
-            padding: 12px 30px; 
+            padding: 12px 25px; 
             border-radius: 25px; 
-            border: none; 
+            border: 2px solid #ff0000; 
             font-weight: bold; 
             cursor: pointer; 
             font-size: 1.1rem; 
-            transition: 0.3s;
             width: 100px;
+            display: inline-block;
         }
 
-        .btn-yes { background: #ff4d6d; color: white; box-shadow: 0 0 15px rgba(255, 77, 109, 0.6); }
-        .btn-no { background: #444; color: white; }
+        /* YES: Red Background, White Text */
+        .btn-yes { 
+            background: #ff0000; 
+            color: #ffffff; 
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.6); 
+            transition: 0.3s;
+        }
         
-        .btn-yes:hover { transform: scale(1.1); background: #ff758c; }
+        /* NO: White Background, Red Text */
+        .btn-no { 
+            background: #ffffff; 
+            color: #ff0000; 
+            transition: 0.1s ease;
+        }
+        
+        .btn-yes:hover { transform: scale(1.1); filter: brightness(1.2); }
 
-        /* Floating Text Area */
         .moving-text-container { position: absolute; width: 100%; height: 100%; top: 0; left: 0; z-index: 5; display: none; pointer-events: none; }
         .text-line { 
             position: absolute; 
@@ -67,7 +83,7 @@
             font-size: 1.5rem; 
             font-weight: bold; 
             white-space: nowrap; 
-            text-shadow: 2px 2px 15px rgba(255, 77, 109, 1);
+            text-shadow: 2px 2px 15px rgba(255, 0, 0, 1);
             animation: moveUp 5s linear infinite; 
         }
 
@@ -89,28 +105,37 @@
     
     <div class="btn-container">
         <button class="btn btn-yes" onclick="accepted()">Yes</button>
-        <button class="btn btn-no" onclick="rejected()">No</button>
+        <button class="btn btn-no" id="noBtn" onmouseover="moveButton()" onclick="moveButton()">No</button>
     </div>
 </div>
 
 <div class="moving-text-container" id="animationArea"></div>
 
 <script>
-    function accepted() {
-        // Hide question box
-        document.getElementById('questionBox').style.display = 'none';
+    function moveButton() {
+        const noBtn = document.getElementById('noBtn');
         
-        // Make background name more visible
-        const bg = document.getElementById('bgText');
-        bg.style.color = 'rgba(255, 255, 255, 0.3)';
-        bg.style.fontSize = '4.5rem';
+        // Screen ke borders ka khayal rakhte hue random position
+        const padding = 100;
+        const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+        const maxY = window.innerHeight - noBtn.offsetHeight - padding;
         
-        // Start the floating text
-        startAnimation();
+        const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
+        const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
+        
+        // Pehli baar touch hote hi position 'fixed' ho jayegi taake wo bhag sake
+        noBtn.style.position = 'fixed'; 
+        noBtn.style.left = randomX + 'px';
+        noBtn.style.top = randomY + 'px';
+        noBtn.style.zIndex = "999";
     }
 
-    function rejected() {
-        alert("Wrong answer! ❤️ Try again, you have to say Yes!");
+    function accepted() {
+        document.getElementById('questionBox').style.display = 'none';
+        const bg = document.getElementById('bgText');
+        bg.style.color = 'rgba(255, 0, 0, 0.4)';
+        bg.style.fontSize = '4.5rem';
+        startAnimation();
     }
 
     function startAnimation() {
@@ -129,5 +154,3 @@
 
 </body>
 </html>
-
-
